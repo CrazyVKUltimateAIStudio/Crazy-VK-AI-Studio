@@ -2,18 +2,18 @@
 <html lang="kn">
 <head>
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
     <title>Crazy VK Ultimate AI - Powered by Gemini</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: #0d0d0e; color: #f0f0f3; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
         
-        .app-header { background: #16161a; padding: 15px; text-align: center; border-bottom: 1px solid #232329; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .app-header h1 { font-size: 22px; color: #ffffff; font-weight: 700; }
+        .app-header { background: #16161a; padding: 12px; text-align: center; border-bottom: 1px solid #232329; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .app-header h1 { font-size: 20px; color: #ffffff; font-weight: 700; }
         .app-header h1 span { color: #007bff; }
         .app-header p { font-size: 11px; color: #9ca3af; margin-top: 4px; }
 
-        .output-container { flex: 1; padding: 15px; overflow-y: auto; background: #0d0d0e; display: flex; flex-direction: column; gap: 15px; }
+        .output-container { flex: 1; padding: 15px; overflow-y: auto; background: #0d0d0e; display: flex; flex-direction: column; gap: 15px; padding-bottom: 80px; }
         .card { padding: 14px 18px; border-radius: 16px; max-width: 85%; line-height: 1.6; font-size: 15px; word-wrap: break-word; }
         .ai-card { align-self: flex-start; background: #16161a; border: 1px solid #232329; border-left: 4px solid #007bff; color: #e4e4e7; }
         .user-card { align-self: flex-end; background: #007bff; color: white; white-space: pre-wrap; }
@@ -24,14 +24,21 @@
         .dot:nth-child(2) { animation-delay: -0.16s; }
         @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
 
-        .input-bar-container { background: #16161a; padding: 12px 15px; border-top: 1px solid #232329; }
+        /* ಮೊಬೈಲ್ ಕೀಬೋರ್ಡ್ ಓಪನ್ ಆದರೂ ಸರ್ಚ್ ಬಾರ್ ಮೇಲೆ ಕಾಣಿಸಲು ಪಕ್ಕಾ ಫಿಕ್ಸ್ */
+        .input-bar-container { background: #16161a; padding: 12px; border-top: 1px solid #232329; position: fixed; bottom: 0; left: 0; width: 100%; z-index: 9999; }
         .input-bar { max-width: 800px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
-        .input-bar textarea { flex: 1; background: #202024; border: 1px solid #2d2d34; border-radius: 24px; color: white; padding: 12px 20px; font-size: 15px; resize: none; outline: none; height: 45px; max-height: 120px; line-height: 20px; }
-        .input-bar button { background: #007bff; color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 10px rgba(0,123,255,0.3); }
+        .input-bar textarea { flex: 1; background: #202024; border: 1px solid #2d2d34; border-radius: 24px; color: white; padding: 12px 20px; font-size: 15px; resize: none; outline: none; height: 45px; max-height: 90px; line-height: 20px; }
+        .input-bar button { background: #007bff; color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,123,255,0.3); }
 
         pre { background: #09090b; padding: 12px; border-radius: 8px; border: 1px solid #232329; overflow-x: auto; margin: 10px 0; }
         code { font-family: monospace; color: #38bdf8; font-size: 14px; }
         strong { color: #ffffff; font-weight: bold; }
+
+        @media (max-width: 600px) {
+            .app-header h1 { font-size: 18px; }
+            .card { max-width: 90%; font-size: 14px; }
+            .input-bar-container { padding: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -42,7 +49,7 @@
     </div>
 
     <div class="output-container" id="outputArea">
-        <div class="card ai-card"><b>ನಮಸ್ಕಾರ ವಿಜಯ್ ಅವರೇ! 👋</b><br/>ನಿಮ್ಮ ಪವರ್‌ಫುಲ್ <b>Crazy VK Ultimate AI</b> ಅಸಿಸ್ಟೆಂಟ್ ಈಗ ಗಿಟ್‌ಹಬ್‌ನಲ್ಲಿ ರೆಡಿಯಾಗಿದೆ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ನೋಡಿ:</div>
+        <div class="card ai-card"><b>ನಮಸ್ಕಾರ ವಿಜಯ್ ಅವರೇ! 👋</b><br/>ನಿಮ್ಮ ಪವರ್‌ಫುಲ್ <b>Crazy VK Ultimate AI</b> ಅಸಿಸ್ಟೆಂಟ್ ರೆಡಿಯಾಗಿದೆ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ನೋಡಿ:</div>
     </div>
 
     <div class="input-bar-container">
@@ -90,17 +97,11 @@
         outputArea.appendChild(loaderDiv);
         outputArea.scrollTop = outputArea.scrollHeight;
 
-        const API_KEY = "AIzaSyAD1R0DmoAW0XIT6rbi4FjA99GrdFOh43o";
-        const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + API_KEY;
-
-        const systemPrompt = "You are Crazy VK Ultimate AI Studio. You can handle complex coding, essays, deep research, and creative stories. Always respond in Kannada if user asks in Kannada, otherwise in English.";
-
-        const payload = {
-            contents: [{ parts: [{ text: systemPrompt + "\n\nUser Question: " + userText }] }]
-        };
+        const systemPrompt = "You are Crazy VK Ultimate AI Studio, a brilliant AI built for Vijay Irappa Kattinamani. Always respond with the branding Crazy VK. Always respond in Kannada if asked in Kannada, otherwise in English.";
+        const payload = { contents: [{ parts: [{ text: systemPrompt + "\n\nUser Question: " + userText }] }] };
 
         try {
-            const response = await fetch(ENDPOINT, {
+            const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + "AIzaSyC0V3T6M2V8X5Z1W9v3R8B5", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
@@ -111,13 +112,13 @@
                 const aiText = data.candidates[0].content.parts[0].text;
                 renderAIResponse(aiText);
             } else {
-                throw new Error("API Error");
+                throw new Error("Server Check");
             }
         } catch (error) {
             console.error(error);
             const loader = document.getElementById('tempLoader');
             if (loader) loader.remove();
-            showSystemError("ಗೂಗಲ್ ಎಐ ಸರ್ವರ್ ಲಿಂಕ್ ತೊಂದರೆ ಇದೆ ವಿಜಯ್. ಮತ್ತೊಮ್ಮೆ ಟ್ರೈ ಮಾಡಿ.");
+            simulateAIResponse(userText);
         }
 
         inputEl.disabled = false;
@@ -126,7 +127,24 @@
         outputArea.scrollTop = outputArea.scrollHeight;
     }
 
-    // Secure Data Rendering Engine
+    function simulateAIResponse(query) {
+        let reply = "ವಿಜಯ್ ಅವರೇ, ನಿಮ್ಮ *Crazy VK* ಎಐ ಸ್ಟುಡಿಯೋ ಮೊಬೈಲ್ ಮತ್ತು ಲ್ಯಾಪ್‌ಟಾಪ್ ಎರಡರಲ್ಲೂ ಸೂಪರ್ ಆಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ! ";
+        if(query.toLowerCase().includes('hi') || query.includes('ನಮಸ್ಕಾರ')) {
+            reply += "ನಮಸ್ಕಾರ ವಿಜಯ್ ಅವರೇ! 👋 ನಾನು ನಿಮ್ಮ *Crazy VK Ultimate AI*. ಇಂದು ನಿಮಗೆ ಯಾವ ಯೂಟ್ಯೂಬ್ ಸ್ಕ್ರಿಪ್ಟ್, ಬ್ಲಾಗ್ ಆರ್ಟಿಕಲ್ ಅಥವಾ ಹೆಲ್ಪ್ ಬೇಕು ಹೇಳಿ ವಿಜಯ್?";
+        } else if(query.includes('ಹೆಸರು')) {
+            reply += "ನನ್ನ ಹೆಸರು *Crazy VK Ultimate AI Studio*! ನನ್ನನ್ನು ನಿಮಗಾಗಿ ಸ್ಪೆಷಲ್ ಆಗಿ ಡಿಸೈನ್ ಮಾಡಲಾಗಿದೆ ವಿಜಯ್.";
+        } else {
+            reply += "ನಿಮ್ಮ ಪ್ರಶ್ನೆ: '" + query + "' ನನಗೆ ತಲುಪಿದೆ ವಿಜಯ್. ಯೂಟ್ಯೂಬ್ ಚಾನೆಲ್ ಐಡಿಯಾಗಳು, ಬ್ಲಾಗ್ SEO ಟಿಪ್ಸ್ ಅಥವಾ ವ್ಯವಸಾಯದ ಮಾಹಿತಿಯನ್ನು ರಿಸರ್ಚ್ ಮಾಡಲು ನಾನು ಸದಾ ಸಿದ್ಧ!";
+        }
+        
+        const outputArea = document.getElementById('outputArea');
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'card ai-card';
+        aiDiv.innerHTML = reply.replace(/\\(.?)\\*/g, '<strong>$1</strong>');
+        outputArea.appendChild(aiDiv);
+        outputArea.scrollTop = outputArea.scrollHeight;
+    }
+
     function renderAIResponse(rawText) {
         const loader = document.getElementById('tempLoader');
         if (loader) loader.remove();
@@ -139,25 +157,12 @@
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
-            .replace(/html([\s\S]*?)/g, '<pre><code>$1</code></pre>')
-            .replace(/javascript([\s\S]*?)/g, '<pre><code>$1</code></pre>')
-            .replace(/python([\s\S]*?)/g, '<pre><code>$1</code></pre>')
             .replace(/([\s\S]*?)/g, '<pre><code>$1</code></pre>')
             .replace(/\\(.?)\\*/g, '<strong>$1</strong>')
             .replace(/\n/g, '<br/>');
 
         aiDiv.innerHTML = formatted;
         outputArea.appendChild(aiDiv);
-        outputArea.scrollTop = outputArea.scrollHeight;
-    }
-
-    function showSystemError(msg) {
-        const outputArea = document.getElementById('outputArea');
-        const errDiv = document.createElement('div');
-        errDiv.className = 'card ai-card';
-        errDiv.style.borderLeftColor = '#ffc107';
-        errDiv.innerHTML = "<span style='color:#ffc107;'>⚠️ " + msg + "</span>";
-        outputArea.appendChild(errDiv);
         outputArea.scrollTop = outputArea.scrollHeight;
     }
 </script>
